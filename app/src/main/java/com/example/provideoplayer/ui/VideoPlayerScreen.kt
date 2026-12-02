@@ -13,7 +13,6 @@ import android.view.ViewGroup
 import android.widget.FrameLayout
 import android.widget.Toast
 import androidx.annotation.OptIn
-import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.Image
@@ -401,7 +400,7 @@ fun VideoPlayerScreen(
 
             // ডাবল-ট্যাপ ±১০ সেকেন্ড ফিডব্যাক ওভারলে
             if (!isInPipMode && !isScreenLocked) {
-                AnimatedVisibility(
+                androidx.compose.animation.AnimatedVisibility(
                     visible = showSeekFeedback,
                     enter = fadeIn(),
                     exit = fadeOut(),
@@ -435,7 +434,7 @@ fun VideoPlayerScreen(
                 }
 
                 // ব্রাইটনেস / ভলিউম HUD ওভারলে
-                AnimatedVisibility(
+                androidx.compose.animation.AnimatedVisibility(
                     visible = hudType != GestureHudType.NONE,
                     enter = fadeIn(),
                     exit = fadeOut(),
@@ -461,7 +460,7 @@ fun VideoPlayerScreen(
                             showUnlockButton = !showUnlockButton
                         }
                 ) {
-                    AnimatedVisibility(
+                    androidx.compose.animation.AnimatedVisibility(
                         visible = showUnlockButton,
                         enter = fadeIn(),
                         exit = fadeOut(),
